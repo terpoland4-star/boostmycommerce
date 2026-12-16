@@ -21,7 +21,7 @@ En ligne : https://boostmycommerce.hamadine-services.com
 - Tailwind CSS v4, polices auto-hébergées (Bricolage Grotesque, Inter) : aucune ressource externe, aucun cookie.
 - SEO : balises title/description/canonical par page, Open Graph et Twitter, données structurées JSON-LD
   (`ProfessionalService` avec les offres en XOF, `FAQPage`, `Article`, `BreadcrumbList`), `sitemap-index.xml`, `robots.txt`.
-- Le **formulaire d'audit** envoie la demande au back-office HAM Global Words (`POST https://hamadine-services.com/api/boost-audit`) :
+- Le **formulaire d'audit** envoie la demande au back-office HAM Global Words (`POST https://hamadine-services.com/boost-audit`) :
   elle apparaît dans `/admin/requests` avec une référence et une notification par email.
   En cas d'échec, le visiteur peut envoyer la même demande sur WhatsApp en un clic.
 
@@ -38,7 +38,7 @@ npm run og       # régénère public/og.png et les icônes (nécessite Playwrig
 ```
 
 Pour tester le formulaire contre un back-office local :
-`PUBLIC_AUDIT_ENDPOINT=http://localhost:3000/api/boost-audit npm run build`, et lancer le back-office avec
+`PUBLIC_AUDIT_ENDPOINT=http://localhost:3000/boost-audit npm run build`, et lancer le back-office avec
 `BOOST_AUDIT_EXTRA_ORIGINS=http://localhost:4321`.
 
 ## Mise en ligne
