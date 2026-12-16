@@ -37,7 +37,7 @@ p { margin-top: 22px; font-size: 28px; color: #3d362c; max-width: 760px; }
 .chip.g { background: #08663d; color: #fff; border-color: #08663d; }
 .pin { position: absolute; right: 120px; top: 190px; width: 190px; filter: drop-shadow(0 24px 30px rgba(184,66,12,.35)); }
 </style></head><body><div class="grid"></div><div class="glow"></div>
-<svg class="pin" viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.2 0 11.6 0 20.3 12 32 12 32s12-11.7 12-20.4C24 5.2 18.6 0 12 0Z" fill="#B8420C"/><path d="M8.3 12.6 12 8.9l3.7 3.7M12 9.3v6.1" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg class="pin" viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.2 0 11.6 0 20.3 12 32 12 32s12-11.7 12-20.4C24 5.2 18.6 0 12 0Z" fill="#B8420C"/><rect x="7.9" y="11.6" width="2.3" height="3.8" rx=".8" fill="#fff"/><rect x="10.85" y="9.7" width="2.3" height="5.7" rx=".8" fill="#fff"/><rect x="13.8" y="7.8" width="2.3" height="7.6" rx=".8" fill="#fff"/></svg>
 <div class="wrap">
   <div class="brand">${favicon}<span>Boost<b>My</b>Commerce</span></div>
   <h1>Votre commerce, <span>bien visible</span> sur Google Maps.</h1>
