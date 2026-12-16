@@ -1,0 +1,375 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import WhatsAppIcon from "../components/WhatsAppIcon.astro";
+import ListingMock from "../components/ListingMock.astro";
+import SelfCheck from "../components/SelfCheck.astro";
+import AuditForm from "../components/AuditForm.astro";
+import { FAQS, OFFERS, SITE, WHATSAPP_AUDIT, formatFcfa } from "../lib/site";
+
+const title = "Fiche Google pour commerces au Niger | Boost My Commerce";
+const description =
+  "Soyez trouvé sur Google Maps au Niger : création et suivi de votre fiche Google (photos, horaires, avis). Audit gratuit sous 48 h, prix en FCFA.";
+
+const SERVICES = [
+  { icon: "store", title: "Création ou reprise de la fiche", text: "Nous créons votre fiche, ou nous vous aidons à récupérer celle qui existe déjà, puis à la faire vérifier par Google." },
+  { icon: "camera", title: "Photos qui donnent envie", text: "Façade, intérieur, produits, équipe : des photos nettes et récentes, choisies et retouchées pour votre fiche." },
+  { icon: "clock", title: "Informations toujours justes", text: "Horaires, Ramadan, Tabaski, jours fériés, téléphone, WhatsApp : le client ne trouve jamais porte close." },
+  { icon: "chat", title: "Réponses à tous les avis", text: "Chaque avis reçoit une réponse soignée sous 48 h. Vous la validez sur WhatsApp avant publication." },
+  { icon: "megaphone", title: "Publications chaque mois", text: "Offres, nouveaux produits, événements : votre fiche montre que votre commerce est vivant." },
+  { icon: "chart", title: "Rapport clair", text: "Chaque mois, les chiffres de Google expliqués simplement : vues, appels, demandes d'itinéraire." },
+] as const;
+
+const STEPS = [
+  { n: "1", title: "Audit gratuit", text: "Vous remplissez le formulaire ou vous nous écrivez sur WhatsApp. Sous 48 h ouvrées, vous recevez l'état de votre fiche et les 5 priorités." },
+  { n: "2", title: "Mise en place", text: "Nous complétons la fiche avec vous : vérification Google, catégories, photos, horaires, produits, bouton WhatsApp." },
+  { n: "3", title: "Suivi chaque mois", text: "Publications, réponses aux avis validées par vous, photos et horaires à jour. Vous gardez la main sur tout." },
+  { n: "4", title: "Rapport mensuel", text: "Combien de personnes ont vu votre fiche, vous ont appelé ou ont demandé l'itinéraire. Sans jargon." },
+] as const;
+
+const SECTOR_CHIPS = [
+  "Restaurants et maquis",
+  "Pharmacies",
+  "Cliniques et cabinets",
+  "Hôtels et auberges",
+  "Garages et pièces auto",
+  "Boutiques et supermarchés",
+  "Salons de coiffure et de beauté",
+  "Écoles et centres de formation",
+  "Quincailleries",
+  "Agences et services",
+];
+
+const PROMISES = [
+  { icon: "key", title: "La fiche reste à vous", text: "Nous sommes gestionnaires, jamais propriétaires. Aucun mot de passe demandé." },
+  { icon: "shield", title: "Dans les règles de Google", text: "Pas de faux avis, pas de mots-clés ajoutés au nom : ce qui fait suspendre une fiche." },
+  { icon: "wallet", title: "Prix en FCFA, sans engagement", text: "Paiement par MyNita, Mobile Money ou virement, avec un reçu. Arrêt possible chaque mois." },
+] as const;
+
+const minPrice = Math.min(...OFFERS.filter((o) => o.price > 0).map((o) => o.price));
+const maxPrice = Math.max(...OFFERS.map((o) => o.price));
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${SITE.url}/#service`,
+    name: SITE.name,
+    url: SITE.url,
+    description: SITE.description,
+    image: `${SITE.url}/og.png`,
+    logo: `${SITE.url}/apple-touch-icon.png`,
+    telephone: SITE.phone,
+    email: SITE.email,
+    priceRange: `${formatFcfa(minPrice)} – ${formatFcfa(maxPrice)} FCFA`,
+    currenciesAccepted: "XOF",
+    paymentAccepted: "MyNita, Mobile Money, virement",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: SITE.address.street,
+      addressLocality: SITE.address.city,
+      addressCountry: SITE.address.countryCode,
+    },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:00",
+      closes: "18:00",
+    },
+    areaServed: [{ "@type": "Country", name: "Niger" }, ...["Niamey", "Maradi", "Zinder", "Tahoua", "Agadez", "Dosso"].map((name) => ({ "@type": "City", name }))],
+    parentOrganization: { "@type": "Organization", name: SITE.operator.name, url: SITE.operator.url },
+    founder: { "@type": "Person", name: SITE.operator.founder },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Fiches Google pour les commerces",
+      itemListElement: OFFERS.map((o) => ({
+        "@type": "Offer",
+        name: o.name,
+        description: o.summary,
+        price: o.price,
+        priceCurrency: "XOF",
+        ...(o.id === "suivi"
+          ? { priceSpecification: { "@type": "UnitPriceSpecification", price: o.price, priceCurrency: "XOF", unitCode: "MON" } }
+          : {}),
+        itemOffered: { "@type": "Service", name: o.name, areaServed: "Niger" },
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE.url}/#website`,
+    url: SITE.url,
+    name: SITE.name,
+    inLanguage: "fr",
+    publisher: { "@id": `${SITE.url}/#service` },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <!-- ============ HÉROS ============ -->
+  <section class="relative overflow-hidden">
+    <div class="map-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]"></div>
+    <div class="container-page grid items-center gap-12 pt-10 pb-16 sm:pt-16 lg:grid-cols-[1.25fr_1fr] lg:gap-14 lg:pt-20 lg:pb-24">
+      <div>
+        <p class="eyebrow"><Icon name="pin" size={16} /> Niamey · Maradi · Zinder · tout le Niger</p>
+        <h1 class="mt-5 text-[2.4rem] leading-[1.04] font-extrabold text-ink sm:text-[3.4rem] lg:text-[3.6rem]">
+          Quand on cherche votre métier sur Google,
+          <span class="relative whitespace-nowrap text-brand-700">
+            c'est vous
+            <svg viewBox="0 0 220 14" class="absolute -bottom-2 left-0 w-full" aria-hidden="true" preserveAspectRatio="none">
+              <path d="M2 9c50-6 120-8 216-3" fill="none" stroke="#f26b1d" stroke-width="5" stroke-linecap="round" />
+            </svg>
+          </span>
+          qu'on trouve ?
+        </h1>
+        <p class="mt-7 max-w-xl text-lg leading-relaxed text-ink-2">
+          Nous créons, complétons et faisons vivre la fiche Google de votre commerce : photos, horaires, avis, publications.
+          Plus de clients vous voient sur Google Maps, vous appellent et viennent jusqu'à vous.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="#audit" class="btn btn-primary">
+            Demander mon audit gratuit
+            <Icon name="arrow" size={18} />
+          </a>
+          <a href={WHATSAPP_AUDIT} class="btn btn-whatsapp" rel="noopener">
+            <WhatsAppIcon />
+            Écrire sur WhatsApp
+          </a>
+        </div>
+        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+          <li class="flex items-center gap-1.5"><Icon name="check" size={16} class="text-leaf-600" stroke={2.4} /> Audit gratuit en 48 h</li>
+          <li class="flex items-center gap-1.5"><Icon name="check" size={16} class="text-leaf-600" stroke={2.4} /> Prix en FCFA</li>
+          <li class="flex items-center gap-1.5"><Icon name="check" size={16} class="text-leaf-600" stroke={2.4} /> La fiche reste à vous</li>
+        </ul>
+      </div>
+      <ListingMock />
+    </div>
+  </section>
+
+  <!-- ============ LE CONSTAT ============ -->
+  <section class="border-y border-line bg-ink text-paper">
+    <div class="container-page grid gap-10 py-16 lg:grid-cols-[1fr_1.2fr] lg:py-20">
+      <div>
+        <p class="eyebrow !text-brand-300">Ce qui se passe avant chaque visite</p>
+        <h2 class="mt-4 text-3xl leading-tight font-bold sm:text-4xl">Vos clients décident sur leur téléphone, avant de sortir.</h2>
+      </div>
+      <ol class="grid gap-4 sm:grid-cols-3">
+        {
+          [
+            { icon: "search", t: "Ils cherchent", d: "« pharmacie de garde », « restaurant Plateau », « garage près de moi »." },
+            { icon: "star", t: "Ils comparent", d: "Les photos, la note, les avis et surtout les réponses du commerçant." },
+            { icon: "route", t: "Ils choisissent", d: "Un appel, un message ou l'itinéraire : vers la fiche la plus rassurante." },
+          ].map((s, i) => (
+            <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <span class="flex items-center gap-2 text-brand-300">
+                <span class="font-display text-sm font-bold">0{i + 1}</span>
+                <Icon name={s.icon as "search"} size={20} />
+              </span>
+              <p class="mt-3 font-display text-lg font-semibold">{s.t}</p>
+              <p class="mt-1 text-sm leading-relaxed text-paper/70">{s.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="text-paper/80 lg:col-span-2 lg:max-w-3xl">
+        Une fiche absente, sans horaires, sans photos ou avec des avis restés sans réponse envoie ces clients chez le voisin.
+        La bonne nouvelle : la fiche Google est gratuite, et bien la tenir ne demande pas de budget publicitaire.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ L'OFFRE ============ -->
+  <section id="offre" class="container-page py-20 lg:py-24">
+    <div class="max-w-2xl">
+      <p class="eyebrow">L'offre</p>
+      <h2 class="mt-4 text-3xl leading-tight font-bold sm:text-[2.6rem]">Tout ce que votre fiche Google demande, fait pour vous.</h2>
+      <p class="mt-4 text-lg text-ink-2">Vous continuez à servir vos clients. Nous nous occupons de ce qu'ils voient sur Google.</p>
+    </div>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        SERVICES.map((s) => (
+          <article class="card p-6 transition-shadow hover:shadow-lift">
+            <span class="flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
+              <Icon name={s.icon} size={24} />
+            </span>
+            <h3 class="mt-5 text-xl font-bold text-ink">{s.title}</h3>
+            <p class="mt-2 leading-relaxed text-ink-2">{s.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ============ AUTO-DIAGNOSTIC ============ -->
+  <section class="bg-sand/60">
+    <div class="container-page grid items-start gap-10 py-20 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:py-24">
+      <div class="lg:sticky lg:top-24">
+        <p class="eyebrow">Test en 30 secondes</p>
+        <h2 class="mt-4 text-3xl leading-tight font-bold sm:text-[2.6rem]">Où en est votre fiche aujourd'hui ?</h2>
+        <p class="mt-4 text-lg text-ink-2">
+          Huit points que nous vérifions dans chaque audit. Cochez ceux qui sont déjà en place : vous saurez tout de suite si votre fiche vous rapporte des clients ou vous en fait perdre.
+        </p>
+        <p class="mt-6 text-ink-2">
+          Pour aller plus loin seul, lisez notre <a href="/guide-fiche-google" class="font-semibold text-brand-700 underline underline-offset-4">guide gratuit pour réussir sa fiche Google</a>.
+        </p>
+      </div>
+      <SelfCheck />
+    </div>
+  </section>
+
+  <!-- ============ MÉTHODE ============ -->
+  <section id="methode" class="container-page py-20 lg:py-24">
+    <div class="max-w-2xl">
+      <p class="eyebrow">Méthode</p>
+      <h2 class="mt-4 text-3xl leading-tight font-bold sm:text-[2.6rem]">Simple, transparent, et tout passe par WhatsApp.</h2>
+    </div>
+    <ol class="relative mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <span class="absolute top-6 right-8 left-8 hidden h-px bg-line lg:block" aria-hidden="true"></span>
+      {
+        STEPS.map((s) => (
+          <li class="relative">
+            <span class="relative flex size-12 items-center justify-center rounded-full border-4 border-paper bg-brand-700 font-display text-lg font-bold text-white">
+              {s.n}
+            </span>
+            <h3 class="mt-5 text-xl font-bold">{s.title}</h3>
+            <p class="mt-2 leading-relaxed text-ink-2">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-16 grid gap-5 md:grid-cols-3">
+      {
+        PROMISES.map((p) => (
+          <div class="flex gap-4 rounded-2xl border border-leaf-100 bg-leaf-50/60 p-5">
+            <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-leaf-700">
+              <Icon name={p.icon} size={22} />
+            </span>
+            <div>
+              <p class="font-display font-semibold text-ink">{p.title}</p>
+              <p class="mt-1 text-sm leading-relaxed text-ink-2">{p.text}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ============ POUR QUI ============ -->
+  <section class="border-y border-line bg-white">
+    <div class="container-page py-14">
+      <h2 class="text-center text-2xl font-bold sm:text-3xl">Pour tous les commerces que l'on cherche sur Google Maps</h2>
+      <ul class="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-2.5">
+        {SECTOR_CHIPS.map((s) => <li class="rounded-full border border-line bg-paper px-4 py-2 text-sm font-medium text-ink-2">{s}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ TARIFS ============ -->
+  <section id="tarifs" class="container-page py-20 lg:py-24">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="eyebrow">Tarifs</p>
+      <h2 class="mt-4 text-3xl leading-tight font-bold sm:text-[2.6rem]">Des prix clairs, en FCFA.</h2>
+      <p class="mt-4 text-lg text-ink-2">On commence toujours par l'audit gratuit : vous savez exactement ce qui sera fait avant de payer quoi que ce soit.</p>
+    </div>
+    <div class="mt-12 grid items-stretch gap-6 lg:grid-cols-3">
+      {
+        OFFERS.map((o) => (
+          <article
+            class:list={[
+              "relative flex flex-col rounded-[1.5rem] p-7",
+              o.featured ? "bg-ink text-paper shadow-lift lg:-my-3 lg:py-10" : "card",
+            ]}
+          >
+            {o.featured && (
+              <span class="absolute -top-3 left-7 rounded-full bg-brand-700 px-3 py-1 text-xs font-bold tracking-wide text-white uppercase">
+                Le point de départ
+              </span>
+            )}
+            <h3 class:list={["text-xl font-bold", o.featured ? "text-paper" : "text-ink"]}>{o.name}</h3>
+            <p class:list={["mt-1 text-sm", o.featured ? "text-paper/70" : "text-muted"]}>{o.summary}</p>
+            <p class="mt-6 flex items-baseline gap-2">
+              <span class="font-display text-4xl font-extrabold tracking-tight">{o.price === 0 ? "0" : formatFcfa(o.price)}</span>
+              <span class:list={["text-sm", o.featured ? "text-paper/70" : "text-muted"]}>{o.unit}</span>
+            </p>
+            <ul class="mt-6 flex-1 space-y-3">
+              {o.features.map((f) => (
+                <li class="flex gap-2.5 text-[0.95rem]">
+                  <Icon name="check" size={18} stroke={2.4} class:list={["mt-0.5 shrink-0", o.featured ? "text-brand-300" : "text-leaf-600"]} />
+                  <span class:list={[o.featured ? "text-paper/90" : "text-ink-2"]}>{f}</span>
+                </li>
+              ))}
+            </ul>
+            <a href="#audit" class:list={["btn mt-8 w-full", o.featured ? "btn-primary" : "btn-ghost"]}>
+              {o.cta}
+            </a>
+          </article>
+        ))
+      }
+    </div>
+    <p class="mt-8 text-center text-sm text-muted">
+      Plusieurs établissements, une chaîne ou une ONG ? <a href={WHATSAPP_AUDIT} class="font-medium text-brand-700 underline underline-offset-2">Demandez un devis</a>.
+    </p>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="bg-sand/60">
+    <div class="container-page grid gap-10 py-20 lg:grid-cols-[1fr_1.6fr] lg:py-24">
+      <div>
+        <p class="eyebrow">Questions fréquentes</p>
+        <h2 class="mt-4 text-3xl leading-tight font-bold sm:text-[2.6rem]">Vous vous demandez sûrement…</h2>
+        <p class="mt-4 text-ink-2">Une autre question ? Écrivez-nous sur WhatsApp, nous répondons du lundi au vendredi.</p>
+      </div>
+      <div class="space-y-3">
+        {
+          FAQS.map((f, i) => (
+            <details class="group card px-5 py-1 open:shadow-lift" open={i === 0}>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-display text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-sand text-brand-700 transition-transform group-open:rotate-45">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                </span>
+              </summary>
+              <p class="pb-5 leading-relaxed text-ink-2">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AUDIT ============ -->
+  <section id="audit" class="relative overflow-hidden">
+    <div class="map-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_bottom_left,black,transparent_70%)]"></div>
+    <div class="container-page grid gap-10 py-20 lg:grid-cols-[1fr_1.4fr] lg:gap-16 lg:py-24">
+      <div>
+        <p class="eyebrow">Audit gratuit</p>
+        <h2 class="mt-4 text-3xl leading-tight font-bold sm:text-[2.6rem]">Recevez l'état de votre fiche sous 48 h.</h2>
+        <p class="mt-4 text-lg text-ink-2">Sans engagement. Nous regardons votre fiche comme un client la voit, la comparons à vos concurrents proches et vous envoyons les 5 améliorations prioritaires.</p>
+        <ul class="mt-8 space-y-4">
+          {
+            [
+              ["chat", "Réponse sur WhatsApp, en français simple"],
+              ["clock", "Sous 48 h ouvrées, du lundi au vendredi"],
+              ["shield", "Vos informations ne servent qu'à vous répondre"],
+            ].map(([icon, text]) => (
+              <li class="flex items-center gap-3 text-ink-2">
+                <span class="flex size-10 items-center justify-center rounded-xl bg-white text-brand-700 shadow-soft">
+                  <Icon name={icon as "chat"} size={20} />
+                </span>
+                {text}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <AuditForm />
+    </div>
+  </section>
+</Base>

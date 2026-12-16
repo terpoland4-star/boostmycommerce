@@ -1,0 +1,78 @@
+---
+/**
+ * Auto-diagnostic en 8 questions. Fonctionne sans envoi de données : tout reste dans le
+ * navigateur. Sans JavaScript, la liste reste lisible comme une simple check-list.
+ */
+import Icon from "./Icon.astro";
+
+const QUESTIONS = [
+  "Votre commerce apparaît quand on tape son nom sur Google Maps.",
+  "La fiche est à votre nom (vous pouvez la modifier).",
+  "Les horaires affichés sont justes, y compris pendant le Ramadan et les fêtes.",
+  "La fiche montre au moins 10 photos récentes (façade, intérieur, produits).",
+  "Le numéro de téléphone ou WhatsApp affiché répond vraiment.",
+  "Vous répondez à chaque avis, y compris aux avis négatifs.",
+  "Quelque chose a été publié sur la fiche ce mois-ci.",
+  "Votre adresse permet de vous trouver (quartier, repère connu, point sur la carte).",
+];
+---
+<div class="card overflow-hidden" data-selfcheck>
+  <div class="border-b border-line bg-sand/50 px-5 py-4 sm:px-7">
+    <p class="font-display text-lg font-bold text-ink">Votre fiche est-elle prête ?</p>
+    <p class="text-sm text-muted">Cochez ce qui est vrai aujourd'hui. Rien n'est envoyé : le test reste sur votre téléphone.</p>
+  </div>
+  <ul class="divide-y divide-line">
+    {
+      QUESTIONS.map((q, i) => (
+        <li>
+          <label class="flex cursor-pointer items-start gap-3 px-5 py-3.5 transition-colors hover:bg-paper sm:px-7">
+            <input type="checkbox" name={`q${i}`} class="mt-0.5 size-5 shrink-0 accent-[#0c7c4b]" />
+            <span class="text-[0.95rem] text-ink-2">{q}</span>
+          </label>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="border-t border-line bg-paper px-5 py-5 sm:px-7" aria-live="polite">
+    <div class="flex items-center gap-4">
+      <div class="relative size-16 shrink-0">
+        <svg viewBox="0 0 36 36" class="size-16 -rotate-90">
+          <circle cx="18" cy="18" r="15.5" fill="none" stroke="#ebe1d2" stroke-width="4" />
+          <circle data-ring cx="18" cy="18" r="15.5" fill="none" stroke="#b8420c" stroke-width="4" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="97.4" style="transition: stroke-dashoffset .4s ease, stroke .4s ease" />
+        </svg>
+        <span data-score class="absolute inset-0 flex items-center justify-center font-display text-lg font-bold">0/8</span>
+      </div>
+      <p data-verdict class="text-[0.95rem] text-ink-2">
+        Cochez les points ci-dessus pour voir où en est votre fiche.
+      </p>
+    </div>
+    <a href="#audit" class="btn btn-primary mt-5 w-full sm:w-auto">
+      Recevoir l'audit complet, gratuit
+      <Icon name="arrow" size={18} />
+    </a>
+  </div>
+</div>
+
+<script>
+  const VERDICTS: [number, string, string][] = [
+    [0, "Votre fiche est probablement invisible ou incomplète : vos clients trouvent d'abord vos concurrents. C'est aussi là que les progrès sont les plus rapides.", "#b8420c"],
+    [3, "Les bases sont là, mais une fiche à moitié remplie perd des clients chaque semaine. Quelques réglages peuvent changer beaucoup de choses.", "#dc5512"],
+    [6, "Bonne fiche ! Il reste quelques points à régler, et surtout à la garder active chaque mois.", "#0c7c4b"],
+    [8, "Excellent : votre fiche est exemplaire. Le suivi mensuel permet de la garder ainsi sans y passer votre temps.", "#0c7c4b"],
+  ];
+  document.querySelectorAll<HTMLElement>("[data-selfcheck]").forEach((root) => {
+    const boxes = [...root.querySelectorAll<HTMLInputElement>("input[type=checkbox]")];
+    const ring = root.querySelector<SVGCircleElement>("[data-ring]")!;
+    const score = root.querySelector<HTMLElement>("[data-score]")!;
+    const verdict = root.querySelector<HTMLElement>("[data-verdict]")!;
+    const update = () => {
+      const n = boxes.filter((b) => b.checked).length;
+      const [, text, color] = [...VERDICTS].reverse().find(([min]) => n >= min)!;
+      score.textContent = `${n}/${boxes.length}`;
+      ring.style.strokeDashoffset = String(97.4 * (1 - n / boxes.length));
+      ring.style.stroke = color;
+      verdict.textContent = text;
+    };
+    boxes.forEach((b) => b.addEventListener("change", update));
+  });
+</script>

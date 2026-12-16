@@ -1,0 +1,144 @@
+---
+/**
+ * Formulaire d'audit gratuit. Envoi en JSON vers le back-office HAM Global Words
+ * (POST /api/boost-audit) ; en cas d'échec, le message est proposé sur WhatsApp.
+ */
+import Icon from "./Icon.astro";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+import { CITIES, SECTORS, SITE, WHATSAPP_AUDIT } from "../lib/site";
+---
+<form
+  class="card p-5 sm:p-8"
+  data-audit-form
+  data-endpoint={SITE.auditEndpoint}
+  data-phone={SITE.phoneRaw}
+  novalidate
+>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label class="label" for="af-name">Votre nom *</label>
+      <input class="field" id="af-name" name="name" autocomplete="name" required minlength="2" maxlength="120" />
+    </div>
+    <div>
+      <label class="label" for="af-business">Nom du commerce *</label>
+      <input class="field" id="af-business" name="business" autocomplete="organization" required minlength="2" maxlength="160" />
+    </div>
+    <div>
+      <label class="label" for="af-sector">Activité</label>
+      <select class="field" id="af-sector" name="sector">
+        <option value="">Choisir…</option>
+        {SECTORS.map((s) => <option>{s}</option>)}
+      </select>
+    </div>
+    <div>
+      <label class="label" for="af-city">Ville</label>
+      <input class="field" id="af-city" name="city" list="af-cities" value="Niamey" maxlength="80" autocomplete="address-level2" />
+      <datalist id="af-cities">{CITIES.map((c) => <option value={c} />)}</datalist>
+    </div>
+    <div>
+      <label class="label" for="af-whatsapp">Numéro WhatsApp *</label>
+      <input class="field" id="af-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+227 90 12 34 56" maxlength="40" />
+    </div>
+    <div>
+      <label class="label" for="af-email">Email <span class="font-normal text-muted">(facultatif)</span></label>
+      <input class="field" id="af-email" name="email" type="email" autocomplete="email" maxlength="200" />
+    </div>
+    <div class="sm:col-span-2">
+      <label class="label" for="af-maps">Lien de votre fiche Google <span class="font-normal text-muted">(facultatif)</span></label>
+      <input class="field" id="af-maps" name="maps_url" type="url" inputmode="url" placeholder="https://maps.app.goo.gl/…" maxlength="500" />
+      <p class="mt-1.5 text-xs text-muted">Pas encore de fiche, ou vous ne savez pas ? Laissez vide, nous chercherons pour vous.</p>
+    </div>
+    <div class="sm:col-span-2">
+      <label class="label" for="af-message">Votre question <span class="font-normal text-muted">(facultatif)</span></label>
+      <textarea class="field min-h-24" id="af-message" name="message" rows="3" maxlength="3000"></textarea>
+    </div>
+    <!-- Champ piège pour les robots : caché aux humains. -->
+    <div class="hidden" aria-hidden="true">
+      <label>Site web <input name="website" tabindex="-1" autocomplete="off" /></label>
+    </div>
+  </div>
+
+  <p class="mt-5 text-xs leading-relaxed text-muted">
+    Vos informations servent uniquement à vous répondre et à préparer l'audit. Elles ne sont ni vendues ni ajoutées à une liste de diffusion.
+    <a href="/confidentialite" class="underline underline-offset-2">Confidentialité</a>.
+  </p>
+
+  <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+    <button type="submit" class="btn btn-primary w-full sm:w-auto" data-submit>
+      <span data-label>Recevoir mon audit gratuit</span>
+      <Icon name="arrow" size={18} />
+    </button>
+    <a href={WHATSAPP_AUDIT} class="btn btn-ghost w-full sm:w-auto" rel="noopener">
+      <WhatsAppIcon class="text-leaf-600" />
+      Plutôt sur WhatsApp
+    </a>
+  </div>
+
+  <div data-status class="mt-5 hidden rounded-2xl p-4 text-[0.95rem]" role="status" aria-live="polite"></div>
+</form>
+
+<script>
+  type Payload = Record<string, string>;
+
+  function whatsappFallback(phone: string, p: Payload): string {
+    const lines = [
+      "Bonjour, je souhaite un audit gratuit de ma fiche Google.",
+      `Nom : ${p.name}`,
+      `Commerce : ${p.business}`,
+      p.sector && `Activité : ${p.sector}`,
+      p.city && `Ville : ${p.city}`,
+      p.maps_url && `Fiche : ${p.maps_url}`,
+      p.message,
+    ].filter(Boolean);
+    return `https://wa.me/${phone}?text=${encodeURIComponent(lines.join("\n"))}`;
+  }
+
+  document.querySelectorAll<HTMLFormElement>("[data-audit-form]").forEach((form) => {
+    const status = form.querySelector<HTMLElement>("[data-status]")!;
+    const button = form.querySelector<HTMLButtonElement>("[data-submit]")!;
+    const label = form.querySelector<HTMLElement>("[data-label]")!;
+
+    const show = (kind: "ok" | "error", html: string) => {
+      status.className = `mt-5 rounded-2xl p-4 text-[0.95rem] ${kind === "ok" ? "bg-leaf-50 text-leaf-700" : "bg-brand-50 text-brand-800"}`;
+      status.innerHTML = html;
+    };
+    const escape = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const payload = Object.fromEntries(
+        [...new FormData(form).entries()].map(([k, v]) => [k, String(v).trim()]),
+      ) as Payload;
+      const fallback = whatsappFallback(form.dataset.phone!, payload);
+
+      button.disabled = true;
+      label.textContent = "Envoi…";
+      try {
+        const res = await fetch(form.dataset.endpoint!, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; reference?: string; error?: string };
+        if (!res.ok || !data.ok) throw new Error(data.error || "Envoi impossible pour le moment.");
+        form.querySelectorAll("input, select, textarea, button").forEach((el) => ((el as HTMLInputElement).disabled = true));
+        show(
+          "ok",
+          `<strong>Demande bien reçue${data.reference ? ` (référence ${escape(data.reference)})` : ""}.</strong><br>
+           Nous vous écrivons sur WhatsApp au ${escape(payload.whatsapp)} sous 48 h ouvrées avec votre audit.`,
+        );
+        label.textContent = "Envoyé";
+      } catch (err) {
+        const message = err instanceof Error ? err.message : "Envoi impossible pour le moment.";
+        show(
+          "error",
+          `${escape(message)} <a class="font-semibold underline underline-offset-2" href="${fallback}" rel="noopener">Envoyer la demande sur WhatsApp</a>.`,
+        );
+        button.disabled = false;
+        label.textContent = "Réessayer";
+      }
+    });
+  });
+</script>

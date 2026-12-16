@@ -1,0 +1,273 @@
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "@fontsource-variable/inter/wght.css";
+@import "tailwindcss";
+
+/*
+ * Palette inspirée du drapeau du Niger : orange, blanc, vert.
+ * Contrastes vérifiés pour le texte : brand-700 et leaf-700 sur fond clair (≥ 4,5:1).
+ */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #fbf8f3;
+  --color-sand: #f4ede2;
+  --color-sand-2: #ebe1d2;
+  --color-line: #e3d8c7;
+  --color-ink: #17140f;
+  --color-ink-2: #3d362c;
+  --color-muted: #6b6153;
+
+  --color-brand-50: #fff4ec;
+  --color-brand-100: #ffe4d1;
+  --color-brand-300: #fbac7a;
+  --color-brand-500: #f26b1d;
+  --color-brand-600: #dc5512;
+  --color-brand-700: #b8420c;
+  --color-brand-800: #8f340d;
+
+  --color-leaf-50: #ecf8f1;
+  --color-leaf-100: #d2efdf;
+  --color-leaf-500: #16955c;
+  --color-leaf-600: #0c7c4b;
+  --color-leaf-700: #08663d;
+
+  --color-star: #f5a524;
+
+  --radius-card: 1.25rem;
+  --shadow-soft: 0 1px 2px rgb(23 20 15 / 0.05), 0 8px 24px -12px rgb(23 20 15 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(23 20 15 / 0.06), 0 24px 48px -20px rgb(23 20 15 / 0.3);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-brand-100);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.975rem;
+    line-height: 1.2;
+    transition:
+      background-color 0.15s ease,
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--color-brand-700);
+    color: white;
+    box-shadow: 0 8px 20px -10px rgb(184 66 12 / 0.7);
+  }
+  .btn-primary:hover {
+    background: var(--color-brand-800);
+  }
+  .btn-whatsapp {
+    background: var(--color-leaf-700);
+    color: white;
+  }
+  .btn-whatsapp:hover {
+    background: #054d2e;
+  }
+  .btn-ghost {
+    background: white;
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-ink-2);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-brand-700);
+  }
+
+  .card {
+    background: white;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.8rem;
+    background: white;
+    color: var(--color-ink);
+    font-size: 1rem;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-brand-500);
+    box-shadow: 0 0 0 3px rgb(242 107 29 / 0.2);
+  }
+  .field::placeholder {
+    color: #9a8f80;
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-ink-2);
+  }
+
+  /* Contenu long (guide, pages légales) */
+  .prose-page {
+    color: var(--color-ink-2);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+  .prose-page h2 {
+    margin-top: 2.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    color: var(--color-ink);
+  }
+  .prose-page h3 {
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    color: var(--color-ink);
+  }
+  .prose-page p,
+  .prose-page ul,
+  .prose-page ol {
+    margin-top: 0.9rem;
+  }
+  .prose-page ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .prose-page ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  .prose-page li {
+    margin-top: 0.4rem;
+  }
+  .prose-page li::marker {
+    color: var(--color-brand-600);
+  }
+  .prose-page a:not(.btn) {
+    color: var(--color-brand-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-page strong {
+    color: var(--color-ink);
+  }
+}
+
+/* Motif discret de quadrillage « carte » */
+.map-grid {
+  background-image:
+    linear-gradient(to right, rgb(23 20 15 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(23 20 15 / 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@keyframes pin-drop {
+  0% {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(2px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.pin-drop {
+  animation: pin-drop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 2.2s ease-out infinite;
+}

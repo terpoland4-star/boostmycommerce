@@ -1,0 +1,40 @@
+---
+import LegalPage from "../components/LegalPage.astro";
+import { SITE } from "../lib/site";
+---
+<LegalPage
+  title="Confidentialité | Boost My Commerce"
+  heading="Confidentialité"
+  description="Quelles informations Boost My Commerce reçoit, pourquoi, combien de temps elles sont gardées et comment les faire supprimer."
+  updated="16 décembre 2026"
+>
+  <h2>Ce que nous recevons</h2>
+  <p>
+    Quand vous demandez un audit, nous recevons ce que vous saisissez : votre nom, le nom et l'activité de votre commerce, votre ville, votre numéro WhatsApp et, si vous les donnez, votre email, le lien de votre fiche Google et votre message.
+  </p>
+
+  <h2>Pourquoi</h2>
+  <p>
+    Uniquement pour préparer votre audit, vous répondre et, si vous devenez client, assurer le service. Ces informations ne sont jamais vendues, ni louées, ni ajoutées à une liste de diffusion.
+  </p>
+
+  <h2>Où et combien de temps</h2>
+  <p>
+    Les demandes sont enregistrées dans le back-office de {SITE.operator.name}, sur un serveur d'OVH en France. Une demande qui n'aboutit pas est supprimée au bout de 12 mois ; les informations d'un client sont gardées le temps du service, puis supprimées.
+  </p>
+
+  <h2>Accès à votre fiche Google</h2>
+  <p>
+    Pour gérer votre fiche, nous sommes ajoutés comme gestionnaires depuis votre compte Google. Nous ne demandons jamais votre mot de passe. Vous pouvez retirer notre accès à tout moment.
+  </p>
+
+  <h2>Cookies et mesure d'audience</h2>
+  <p>
+    Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience ni de publicité. Le petit test « Votre fiche est-elle prête ? » fonctionne entièrement dans votre navigateur : vos réponses ne nous sont pas envoyées.
+  </p>
+
+  <h2>Vos droits</h2>
+  <p>
+    Vous pouvez demander à consulter, corriger ou supprimer vos informations à tout moment, par email à <a href={`mailto:${SITE.email}`}>{SITE.email}</a> ou sur WhatsApp au {SITE.phone}.
+  </p>
+</LegalPage>

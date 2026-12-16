@@ -1,0 +1,34 @@
+---
+import LegalPage from "../components/LegalPage.astro";
+import { SITE } from "../lib/site";
+---
+<LegalPage
+  title="Mentions légales | Boost My Commerce"
+  heading="Mentions légales"
+  description="Éditeur, hébergement et propriété intellectuelle du site Boost My Commerce, service de HAM Global Words à Niamey."
+  updated="16 décembre 2026"
+>
+  <h2>Éditeur du site</h2>
+  <p>
+    Boost My Commerce est un service de <strong>{SITE.operator.name}</strong>, studio dirigé par {SITE.operator.founder}.<br />
+    Adresse : {SITE.address.street}, {SITE.address.city}, {SITE.address.country}.<br />
+    Téléphone et WhatsApp : {SITE.phone}<br />
+    Email : <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />
+    Site principal : <a href={SITE.operator.url}>hamadine-services.com</a>
+  </p>
+  <p>Directeur de la publication : {SITE.operator.founder}.</p>
+
+  <h2>Hébergement</h2>
+  <p>Le site est hébergé sur un serveur privé virtuel d'OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.</p>
+
+  <h2>Propriété intellectuelle</h2>
+  <p>
+    Les textes, illustrations et le logo de ce site appartiennent à {SITE.operator.name}. Toute reproduction demande une autorisation écrite.
+    Google, Google Maps et Google Business Profile sont des marques de Google LLC. Boost My Commerce est un prestataire indépendant, non affilié à Google.
+  </p>
+
+  <h2>Engagement</h2>
+  <p>
+    Nous travaillons uniquement avec les outils officiels de Google et dans le respect de ses règles. Aucun résultat de classement n'est garanti : Google seul décide de l'ordre des fiches.
+  </p>
+</LegalPage>

@@ -1,0 +1,66 @@
+name: Mise en ligne
+
+# Après chaque fusion sur main : construction du site ici (GitHub), puis envoi des fichiers
+# statiques sur le VPS. Le serveur n'a besoin ni de Node.js ni de npm.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency: deploiement-boostmycommerce
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+      VPS_PORT: ${{ secrets.VPS_PORT }}
+      VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+      VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+      # Dossier du site sur le VPS (doit appartenir à VPS_USER).
+      SITE_DIR: /var/www/boostmycommerce
+    steps:
+      - name: Secrets présents ?
+        id: ready
+        run: |
+          if [ -n "$VPS_HOST" ] && [ -n "$VPS_USER" ] && [ -n "$VPS_SSH_KEY" ] && [ -n "$VPS_KNOWN_HOSTS" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Secrets VPS absents : construction seulement, pas de mise en ligne."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      - name: Clé SSH
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Envoi sur le VPS (bascule atomique)
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          port="${VPS_PORT:-22}"
+          ssh_cmd=(ssh -i ~/.ssh/deploy_key -p "$port" -o BatchMode=yes -o StrictHostKeyChecking=yes "$VPS_USER@$VPS_HOST")
+          "${ssh_cmd[@]}" "rm -rf '$SITE_DIR/site.new' && mkdir -p '$SITE_DIR/site.new'"
+          tar -C dist -czf - . | "${ssh_cmd[@]}" "tar -xzf - -C '$SITE_DIR/site.new'"
+          "${ssh_cmd[@]}" "cd '$SITE_DIR' && rm -rf site.old && { [ -d site ] && mv site site.old || true; } && mv site.new site"
+
+      - name: Contrôle
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          sleep 2
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://boostmycommerce.hamadine-services.com/)
+          echo "Accueil : HTTP $code"
+          [ "$code" = "200" ]

@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+---
+<Base title="Page introuvable | Boost My Commerce" description="Cette page n'existe pas ou a été déplacée." noindex>
+  <div class="container-page flex max-w-2xl flex-col items-center py-24 text-center">
+    <span class="flex size-16 items-center justify-center rounded-2xl bg-brand-50 text-brand-700"><Icon name="pin" size={32} /></span>
+    <h1 class="mt-6 text-4xl font-extrabold">Itinéraire introuvable</h1>
+    <p class="mt-4 text-lg text-ink-2">Cette page n'existe pas ou a été déplacée. Pas d'inquiétude, on vous remet sur la bonne route.</p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href="/" class="btn btn-primary">Retour à l'accueil</a>
+      <a href="/guide-fiche-google" class="btn btn-ghost">Lire le guide gratuit</a>
+    </div>
+  </div>
+</Base>
