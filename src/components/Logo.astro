@@ -1,5 +1,5 @@
 ---
-/** Logo : repère de carte orange avec une flèche montante (visibilité qui progresse). */
+/** Logo : repère de carte portant trois barres montantes (la visibilité locale qui progresse). */
 interface Props {
   class?: string;
   withText?: boolean;
@@ -9,8 +9,10 @@ const { class: className = "", withText = true } = Astro.props;
 <span class:list={["inline-flex items-center gap-2.5", className]}>
   <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true" class="shrink-0">
     <rect width="40" height="40" rx="11" fill="#B8420C" />
-    <path d="M20 8.5c-5.25 0-9.5 4.12-9.5 9.2 0 6.6 8.03 13.2 8.87 13.86a1 1 0 0 0 1.26 0c.84-.66 8.87-7.26 8.87-13.86 0-5.08-4.25-9.2-9.5-9.2Z" fill="#fff" />
-    <path d="M15.6 19.6 20 15.2l4.4 4.4M20 15.6v7" fill="none" stroke="#B8420C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M20 6.5c-6 0-10.8 4.7-10.8 10.5 0 7.6 9.2 15.2 10.1 15.9a1.1 1.1 0 0 0 1.4 0c.9-.7 10.1-8.3 10.1-15.9 0-5.8-4.8-10.5-10.8-10.5Z" fill="#fff" />
+    <rect x="14.3" y="16" width="3.4" height="5.6" rx="1.2" fill="#B8420C" />
+    <rect x="18.3" y="13.2" width="3.4" height="8.4" rx="1.2" fill="#B8420C" />
+    <rect x="22.3" y="10.4" width="3.4" height="11.2" rx="1.2" fill="#B8420C" />
   </svg>
   {
     withText && (
