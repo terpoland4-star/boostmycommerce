@@ -1,0 +1,13 @@
+{
+  "name": "Boost My Commerce",
+  "short_name": "BoostMyCommerce",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fbf8f3",
+  "theme_color": "#b8420c",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

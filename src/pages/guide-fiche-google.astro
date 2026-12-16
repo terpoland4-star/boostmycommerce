@@ -1,0 +1,180 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { SITE, WHATSAPP_AUDIT } from "../lib/site";
+
+const title = "Fiche Google au Niger : le guide pratique | Boost My Commerce";
+const description =
+  "Créer, vérifier et optimiser la fiche Google de votre commerce au Niger : adresse sans numéro, photos, horaires du Ramadan, avis. Guide gratuit.";
+const published = "2026-12-16";
+const updated = "2026-12-16";
+
+const TOC = [
+  ["pourquoi", "Pourquoi une fiche Google change tout"],
+  ["creer", "Créer ou récupérer votre fiche"],
+  ["verifier", "Faire vérifier la fiche"],
+  ["informations", "Remplir les informations qui comptent"],
+  ["adresse", "Une adresse qu'on trouve, même sans numéro de rue"],
+  ["photos", "Des photos qui rassurent"],
+  ["horaires", "Des horaires toujours justes"],
+  ["avis", "Obtenir des avis et y répondre"],
+  ["publications", "Publier chaque mois"],
+  ["erreurs", "Les erreurs qui font perdre des clients"],
+] as const;
+
+const url = `${SITE.url}/guide-fiche-google`;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "Fiche Google Business Profile au Niger : le guide pratique",
+    description,
+    inLanguage: "fr",
+    datePublished: published,
+    dateModified: updated,
+    mainEntityOfPage: url,
+    image: `${SITE.url}/og.png`,
+    author: { "@type": "Person", name: SITE.operator.founder, url: SITE.operator.url },
+    publisher: { "@type": "Organization", name: SITE.name, url: SITE.url, logo: { "@type": "ImageObject", url: `${SITE.url}/apple-touch-icon.png` } },
+    about: ["Google Business Profile", "Référencement local", "Niger"],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Accueil", item: SITE.url },
+      { "@type": "ListItem", position: 2, name: "Guide de la fiche Google", item: url },
+    ],
+  },
+];
+---
+<Base title={title} description={description} type="article" jsonLd={jsonLd}>
+  <article>
+    <header class="border-b border-line bg-sand/60">
+      <div class="container-page max-w-3xl py-14 sm:py-20">
+        <nav aria-label="Fil d'Ariane" class="text-sm text-muted">
+          <a href="/" class="hover:text-brand-700">Accueil</a> <span aria-hidden="true">›</span> Guide
+        </nav>
+        <p class="eyebrow mt-6"><Icon name="book" size={16} /> Guide gratuit</p>
+        <h1 class="mt-4 text-4xl leading-[1.08] font-extrabold sm:text-5xl">
+          Réussir la fiche Google de votre commerce au Niger
+        </h1>
+        <p class="mt-5 text-lg leading-relaxed text-ink-2">
+          Tout ce qu'il faut savoir pour être trouvé sur Google Maps à Niamey, Maradi, Zinder ou ailleurs : de la création de la fiche aux réponses aux avis. Vous pouvez tout faire vous-même, gratuitement.
+        </p>
+        <p class="mt-6 text-sm text-muted">
+          Par {SITE.operator.founder} · Mis à jour le <time datetime={updated}>16 décembre 2026</time> · 10 minutes de lecture
+        </p>
+      </div>
+    </header>
+
+    <div class="container-page grid max-w-6xl gap-12 py-14 lg:grid-cols-[16rem_1fr]">
+      <aside class="lg:sticky lg:top-24 lg:self-start">
+        <nav aria-label="Sommaire" class="card p-5">
+          <p class="font-display font-semibold text-ink">Sommaire</p>
+          <ol class="mt-3 space-y-2 text-sm">
+            {TOC.map(([id, label], i) => (
+              <li><a href={`#${id}`} class="flex gap-2 text-ink-2 hover:text-brand-700"><span class="text-muted">{i + 1}.</span>{label}</a></li>
+            ))}
+          </ol>
+        </nav>
+      </aside>
+
+      <div class="prose-page max-w-3xl">
+        <h2 id="pourquoi">1. Pourquoi une fiche Google change tout</h2>
+        <p>
+          Quand quelqu'un tape « pharmacie », « restaurant » ou « garage » sur son téléphone, Google affiche d'abord une carte avec quelques commerces proches. Ce sont les <strong>fiches Google</strong> (Google les appelle « Google Business Profile ») : nom, photos, note, horaires, et des boutons pour appeler ou demander l'itinéraire.
+        </p>
+        <p>
+          La fiche est <strong>gratuite</strong>. Elle ne demande ni site internet ni publicité. Mais Google la montre plus volontiers quand elle est complète, juste et active. Selon Google, trois éléments comptent pour le classement local : la <strong>pertinence</strong> (votre fiche correspond-elle à la recherche ?), la <strong>distance</strong> et la <strong>notoriété</strong> (avis, réputation, présence sur le web). La distance ne dépend pas de vous ; le reste, si.
+        </p>
+
+        <h2 id="creer">2. Créer ou récupérer votre fiche</h2>
+        <ol>
+          <li>Cherchez d'abord le nom de votre commerce sur Google Maps. Une fiche existe peut-être déjà : créée par un client, un ancien employé, ou automatiquement par Google.</li>
+          <li>Si elle existe, ouvrez-la et choisissez « Revendiquer cette fiche » (ou « Vous êtes le propriétaire ? »). Si quelqu'un d'autre la gère déjà, Google vous propose de lui demander l'accès.</li>
+          <li>Si elle n'existe pas, allez sur <strong>business.google.com</strong> avec un compte Google (une adresse Gmail suffit) et ajoutez votre établissement.</li>
+          <li>Utilisez un compte Google que <strong>vous</strong> contrôlez, pas celui d'un prestataire. Si quelqu'un vous aide, ajoutez-le comme gestionnaire : vous pourrez le retirer à tout moment.</li>
+        </ol>
+
+        <h2 id="verifier">3. Faire vérifier la fiche</h2>
+        <p>
+          Tant qu'elle n'est pas vérifiée, une fiche est peu visible et vos modifications peuvent ne pas s'afficher. Google choisit lui-même la méthode selon le commerce : le plus souvent une <strong>courte vidéo</strong> filmée sur place (enseigne, intérieur, preuve que vous gérez le commerce), parfois un appel, un SMS ou un email.
+        </p>
+        <ul>
+          <li>Pour la vidéo : filmez d'un seul plan l'extérieur avec l'enseigne et les repères de la rue, puis l'intérieur, puis un élément qui prouve que vous êtes le gérant (caisse, clés, documents de l'entreprise).</li>
+          <li>L'examen peut prendre de quelques jours à quelques semaines. Évitez de modifier le nom ou l'adresse pendant ce temps.</li>
+        </ul>
+
+        <h2 id="informations">4. Remplir les informations qui comptent</h2>
+        <ul>
+          <li><strong>Le nom exact de votre enseigne</strong>, tel qu'il est écrit sur votre façade. N'y ajoutez pas de mots-clés ni de ville (« Boutique Saadia – téléphones pas chers Niamey ») : c'est interdit par Google et c'est une cause fréquente de suspension.</li>
+          <li><strong>La catégorie principale</strong> la plus précise possible (« Pharmacie », « Restaurant africain », « Garage automobile »), puis quelques catégories secondaires si elles sont vraies.</li>
+          <li><strong>Une description</strong> simple : ce que vous vendez, depuis quand, ce qui vous distingue. Écrivez pour vos clients, pas pour Google.</li>
+          <li><strong>Un téléphone qui répond</strong>, et un lien vers votre WhatsApp, votre page Facebook ou votre site.</li>
+          <li><strong>Vos produits ou services</strong> avec les prix quand c'est possible : ils apparaissent directement sur la fiche.</li>
+        </ul>
+
+        <h2 id="adresse">5. Une adresse qu'on trouve, même sans numéro de rue</h2>
+        <p>
+          Au Niger, beaucoup d'adresses n'ont pas de numéro. Ce n'est pas un problème si la fiche est bien faite :
+        </p>
+        <ul>
+          <li>Placez le <strong>repère sur la carte</strong> exactement sur votre entrée : c'est lui qui guide l'itinéraire.</li>
+          <li>Indiquez le <strong>quartier</strong> et un <strong>repère connu</strong> dans l'adresse (« face à la station-service », « à côté de la mosquée du quartier »).</li>
+          <li>Notez le <strong>Plus Code</strong> de votre emplacement : Google Maps l'affiche quand vous touchez un point de la carte. C'est une adresse précise, partageable sur WhatsApp.</li>
+          <li>Si vous vous déplacez chez vos clients sans les recevoir (plombier, livreur, réparateur), déclarez une <strong>zone desservie</strong> et masquez l'adresse.</li>
+        </ul>
+        <p>
+          Gardez exactement le <strong>même nom, la même adresse et le même numéro</strong> partout : fiche Google, page Facebook, WhatsApp Business, enseigne, cartes de visite. Cette cohérence rassure les clients comme Google.
+        </p>
+
+        <h2 id="photos">6. Des photos qui rassurent</h2>
+        <ul>
+          <li>Au minimum : la <strong>façade de jour</strong> (pour qu'on la reconnaisse en arrivant), l'intérieur, vos produits ou plats, et l'équipe.</li>
+          <li>Photos nettes, en lumière naturelle, à l'horizontale. Pas de texte ni de logo ajoutés dessus.</li>
+          <li>Ajoutez-en quelques-unes chaque mois : les clients regardent la date des photos.</li>
+        </ul>
+
+        <h2 id="horaires">7. Des horaires toujours justes</h2>
+        <p>
+          Rien ne fait perdre un client plus sûrement qu'une porte fermée alors que Google affichait « Ouvert ». Renseignez les horaires habituels, puis les <strong>horaires exceptionnels</strong> : Ramadan, Tabaski, Maouloud, fête de l'Indépendance, jours fériés. Google vous propose souvent de les confirmer avant les fêtes : répondez-lui.
+        </p>
+
+        <h2 id="avis">8. Obtenir des avis et y répondre</h2>
+        <ul>
+          <li>Demandez un avis à vos clients satisfaits, au bon moment : après un bon repas, un dépannage réussi, une livraison à l'heure. Google vous donne un <strong>lien court</strong> à envoyer sur WhatsApp et que vous pouvez imprimer en QR code au comptoir.</li>
+          <li><strong>Répondez à chaque avis</strong>, en remerciant le client par son prénom. Pour un avis négatif : restez calme, reconnaissez le problème, proposez une solution par message privé. Les futurs clients lisent surtout vos réponses.</li>
+          <li><strong>N'achetez jamais d'avis</strong> et n'en écrivez pas vous-même : c'est interdit, Google les détecte et peut les supprimer, voire suspendre la fiche.</li>
+        </ul>
+
+        <h2 id="publications">9. Publier chaque mois</h2>
+        <p>
+          Les « posts » de la fiche montrent que le commerce est actif : une promotion, un nouveau produit, un événement, un plat du jour. Une à quatre publications par mois suffisent. Ajoutez une photo et un bouton (« Appeler », « En savoir plus »).
+        </p>
+
+        <h2 id="erreurs">10. Les erreurs qui font perdre des clients</h2>
+        <ul>
+          <li>Ne pas savoir qui contrôle la fiche (un ancien employé, un prestataire disparu).</li>
+          <li>Un numéro de téléphone qui ne répond plus.</li>
+          <li>Des horaires faux pendant le Ramadan ou les fêtes.</li>
+          <li>Pas de photo de façade : le client passe devant sans vous reconnaître.</li>
+          <li>Des avis sans réponse, surtout les négatifs.</li>
+          <li>Des mots-clés ajoutés au nom du commerce, ou de faux avis : risque de suspension.</li>
+          <li>Plusieurs fiches en double pour le même commerce : demandez à Google de les fusionner ou de supprimer les doublons.</li>
+        </ul>
+
+        <div class="not-prose mt-14 rounded-[1.5rem] bg-ink p-7 text-paper sm:p-9">
+          <p class="font-display text-2xl leading-tight font-bold">Pas le temps de tout faire vous-même ?</p>
+          <p class="mt-3 text-paper/80">
+            Nous vérifions votre fiche gratuitement et vous envoyons les 5 améliorations prioritaires sur WhatsApp, sous 48 h ouvrées. Ensuite, c'est vous qui décidez.
+          </p>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a href="/#audit" class="btn btn-primary">Demander mon audit gratuit <Icon name="arrow" size={18} /></a>
+            <a href={WHATSAPP_AUDIT} class="btn border border-white/20 text-paper hover:bg-white/10" rel="noopener">Écrire sur WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</Base>

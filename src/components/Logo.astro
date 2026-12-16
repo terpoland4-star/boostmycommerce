@@ -1,0 +1,22 @@
+---
+/** Logo : repère de carte orange avec une flèche montante (visibilité qui progresse). */
+interface Props {
+  class?: string;
+  withText?: boolean;
+}
+const { class: className = "", withText = true } = Astro.props;
+---
+<span class:list={["inline-flex items-center gap-2.5", className]}>
+  <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true" class="shrink-0">
+    <rect width="40" height="40" rx="11" fill="#B8420C" />
+    <path d="M20 8.5c-5.25 0-9.5 4.12-9.5 9.2 0 6.6 8.03 13.2 8.87 13.86a1 1 0 0 0 1.26 0c.84-.66 8.87-7.26 8.87-13.86 0-5.08-4.25-9.2-9.5-9.2Z" fill="#fff" />
+    <path d="M15.6 19.6 20 15.2l4.4 4.4M20 15.6v7" fill="none" stroke="#B8420C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  {
+    withText && (
+      <span class="font-display text-[1.15rem] leading-none font-bold tracking-tight text-ink">
+        Boost<span class="text-brand-700">My</span>Commerce
+      </span>
+    )
+  }
+</span>
