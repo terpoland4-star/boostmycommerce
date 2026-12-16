@@ -31,7 +31,7 @@ export const SITE = {
    * Point de réception des demandes d'audit (back-office HAM Global Words).
    * Remplaçable à la construction par PUBLIC_AUDIT_ENDPOINT (tests en local).
    */
-  auditEndpoint: import.meta.env.PUBLIC_AUDIT_ENDPOINT || "https://hamadine-services.com/api/boost-audit",
+  auditEndpoint: import.meta.env.PUBLIC_AUDIT_ENDPOINT || "https://hamadine-services.com/boost-audit",
 } as const;
 
 export function whatsappLink(text: string): string {
